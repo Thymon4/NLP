@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --time=00:30:00
+#SBATCH --time=00:55:00
 #SBATCH --partition=gpu_a100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -9,15 +9,17 @@
 date '+[%H:%M:%S-%d/%m/%y]'
 
 #Change the directories to correspond to the ones you have saved the project and data
-PROJECT_HOME=${HOME}/nlp1 
+PROJECT_HOME=${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
 INSTRUCTION_TYPE="0-shot"
-MODEL_NAME="qwen-0.5b-instruct"
+MODEL_NAME="llama-3b-instruct"
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
-OUTPUT_ID_PATH="part3/predictions"
+OUTPUT_ID_PATH="part3/predictions/prompt1seed0"
 
 echo "Activating environment"
 #Add the path to the virtual environment you have created
 source /home/eilia/nlp1-student/.venv/bin/activate
+
+cd "$PROJECT_HOME"
 
 echo "Executing python script"
 #Generating the in-distribution predictions

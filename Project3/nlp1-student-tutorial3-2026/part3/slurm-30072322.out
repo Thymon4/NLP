@@ -1,0 +1,9 @@
+[12:01:58-03/12/26]
+Activating environment
+/var/spool/slurm/slurmd/job30072322/slurm_script: line 20: /home/eilia/nlp1-student/.venv/bin/activate: Permission denied
+Executing python script
+Traceback (most recent call last):
+  File "/gpfs/home6/scur0053/NLP1/NLP/Project3/nlp1-student-tutorial3-2026/part3/utils/generate.py", line 2, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+[12:01:58-03/12/26]
