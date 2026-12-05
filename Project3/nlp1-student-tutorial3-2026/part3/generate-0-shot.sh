@@ -15,11 +15,20 @@ MODEL_NAME="llama-3b-instruct"
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_ID_PATH="part3/predictions/prompt1seed0"
 
+cd "$PROJECT_HOME"
 echo "Activating environment"
 #Add the path to the virtual environment you have created
-source /home/eilia/nlp1-student/.venv/bin/activate
+module purge
+module load 2025
+module load Anaconda3/2025.06-1
 
-cd "$PROJECT_HOME"
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate nlp1
+
+#python -m pip install transformers peft
+
+which python
+python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
 
 echo "Executing python script"
 #Generating the in-distribution predictions
