@@ -8,7 +8,7 @@
 #SBATCH --output=slurm-gen-ft-%j.out
 
 date '+[%H:%M:%S-%d/%m/%y]'
-cd ${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
+cd ${HOME}/NLP1/NLP/Project3
 module purge
 module load 2025
 module load Anaconda3/2025.06-1

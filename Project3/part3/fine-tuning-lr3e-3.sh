@@ -9,7 +9,7 @@
 
 date '+[%H:%M:%S-%d/%m/%y]'
 
-PROJECT_HOME=${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
+PROJECT_HOME=${HOME}/NLP1/NLP/Project3
 MODEL_NAME="qwen-0.5b-instruct"
 INPUT_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_DIR="${HOME}/lora-models-lr3e-3"
