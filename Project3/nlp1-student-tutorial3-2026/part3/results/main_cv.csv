@@ -1,0 +1,8 @@
+model,accuracy,macro-F1,runs
+Qwen-0.5B 0-shot,0.853 ± 0.003,0.853 ± 0.003,5 folds
+Qwen-0.5B few-shot (1 ex/class),0.874 ± 0.013,0.874 ± 0.013,5 folds
+Qwen-0.5B + LoRA (lr 2e-4),0.931 ± 0.001,0.930 ± 0.001,5 folds
+Project 2: E&P 50d,0.784 ± 0.003,-,5 seeds x 5 folds
+Project 2: E&P 300d,0.864 ± 0.003,-,5 seeds x 5 folds
+Project 2: LSTM 50d,0.881 ± 0.003,-,5 seeds x 5 folds
+Project 2: LSTM 300d,0.930 ± 0.003,-,5 seeds x 5 folds

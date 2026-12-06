@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --time=00:20:00
-#SBATCH --partition=gpu_a100
+#SBATCH --time=00:30:00
+#SBATCH --partition=gpu_mig
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=18
+#SBATCH --cpus-per-task=9
 #SBATCH --gpus=1
 #SBATCH --output=slurm-ft-%j.out
 

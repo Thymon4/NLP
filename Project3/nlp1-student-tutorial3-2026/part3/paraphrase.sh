@@ -1,34 +1,30 @@
 #!/bin/bash
-#SBATCH --time=01:30:00
-#SBATCH --partition=gpu_a100
+#SBATCH --time=01:00:00
+#SBATCH --partition=gpu_h100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=16
 #SBATCH --gpus=1
+#SBATCH --output=slurm-para-%j.out
 
 date '+[%H:%M:%S-%d/%m/%y]'
+cd ${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
+module purge
+module load 2025
+module load Anaconda3/2025.06-1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate nlp1
 
-PROJECT_HOME=${HOME}/nlp1 #Change to the directory you have saved the project
-FOLD=0  
-PARAPHRASE_MODEL="DipperParaphraser"
-INPUT_PATH="part3/data/cross_validation_sets.pkl"
-OUTPUT_PATH="part3/data/paraphrases"
-NUM_SAMPLES_PER_CLASS=100
-
-echo "Activating environment"
-#Add the path to the virtual environment you have created
-source /home/eilia/nlp1-student/.venv/bin/activate
-
-export HF_HOME=/projects/0/gusr0466/eilia/hf_cache
-export NLTK_DATA=/projects/0/gusr0466/eilia/nltk_data
-huggingface-cli download kalpeshk2011/dipper-paraphraser-xxl --max-workers 1
+export HF_HOME=/scratch-shared/${USER}/hf_cache
+export NLTK_DATA=${HOME}/nltk_data
+mkdir -p ${HF_HOME}
 
 echo "Starting paraphrasing"
-python3 part3/utils/paraphrase.py \
-  --paraphrase_model "${PARAPHRASE_MODEL}" \
-  --fold "${FOLD}" \
-  --input_path "${INPUT_PATH}" \
-  --output_path "${OUTPUT_PATH}" \
-  --num_samples_per_class "${NUM_SAMPLES_PER_CLASS}"
+python -u part3/utils/paraphrase.py \
+  --paraphrase_model DipperParaphraser \
+  --fold 0 \
+  --input_path part3/data/cross_validation_sets.pkl \
+  --output_path part3/data/paraphrases \
+  --num_samples_per_class 100
 
 date '+[%H:%M:%S-%d/%m/%y]'
