@@ -228,3 +228,4 @@ __marimo__/
 *.pyc/
 *.pt
 Project3/part3/predictions/
+slurm*.out
