@@ -1,33 +1,29 @@
 #!/bin/bash
-#SBATCH --time=01:30:00
-#SBATCH --partition=gpu_a100
+#SBATCH --time=00:30:00
+#SBATCH --partition=gpu_mig
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=9
 #SBATCH --gpus=1
+#SBATCH --output=slurm-gen-ft-%j.out
 
 date '+[%H:%M:%S-%d/%m/%y]'
+cd ${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
+module purge
+module load 2025
+module load Anaconda3/2025.06-1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate nlp1
 
-#Change the directories to correspond to the ones you have saved the project and data
-PROJECT_HOME=${HOME}/nlp1 
-INSTRUCTION_TYPE="0-shot"
-MODEL_NAME="qwen-0.5b-instruct-ft-lora"
-INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
-OUTPUT_ID_PATH="part3/predictions"
-ADAPTER_PATH="/projects/0/gusr0466/eilia/lora-models"
+GEN="python -u part3/utils/generate.py --instruction_type 0-shot --model_name qwen-0.5b-instruct-ft-lora --input_path part3/data/cross_validation_sets.pkl"
 
-echo "Activating environment"
-#Add the path to the virtual environment you have created
-source /home/eilia/nlp1-student/.venv/bin/activate
+echo "== Baseline LoRA (lr 2e-4), all 5 folds"
+$GEN --adapter_path ${HOME}/lora-models --output_path part3/predictions/prompt1seed0
 
-echo "Executing python script"
+echo "== LoRA lr 5e-5, fold 0"
+$GEN --fold 0 --adapter_path ${HOME}/lora-models-lr5e-5 --output_path part3/predictions/lora-lr5e-5
 
-# In order to generate the in-distribution predictions
-python3 part3/utils/generate.py \
-  --instruction_type "${INSTRUCTION_TYPE}" \
-  --model_name "${MODEL_NAME}" \
-  --input_path "${INPUT_ID_PATH}" \
-  --output_path "${OUTPUT_ID_PATH}" \
-  --adapter_path "${ADAPTER_PATH}"
+echo "== LoRA lr 1e-3, fold 0"
+$GEN --fold 0 --adapter_path ${HOME}/lora-models-lr1e-3 --output_path part3/predictions/lora-lr1e-3
 
 date '+[%H:%M:%S-%d/%m/%y]'

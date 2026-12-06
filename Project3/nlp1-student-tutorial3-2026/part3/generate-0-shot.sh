@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --time=00:55:00
-#SBATCH --partition=gpu_a100
+#SBATCH --time=00:20:00
+#SBATCH --partition=gpu_mig
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=9
 #SBATCH --gpus=1
 
 date '+[%H:%M:%S-%d/%m/%y]'
@@ -11,7 +11,7 @@ date '+[%H:%M:%S-%d/%m/%y]'
 #Change the directories to correspond to the ones you have saved the project and data
 PROJECT_HOME=${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
 INSTRUCTION_TYPE="0-shot"
-MODEL_NAME="llama-3b-instruct"
+MODEL_NAME="qwen-0.5b-instruct"
 INPUT_ID_PATH="part3/data/cross_validation_sets.pkl"
 OUTPUT_ID_PATH="part3/predictions/prompt1seed0"
 

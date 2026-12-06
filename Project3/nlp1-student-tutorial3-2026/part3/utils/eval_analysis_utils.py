@@ -28,9 +28,9 @@ def evaluate_predictions(output_path, model_name, instruction_type, print_result
 
         dict_performance[fold] = {
             "accuracy": accuracy_score(gold, preds),
-            "precision": precision_score(gold, preds, average="macro"),
-            "recall": recall_score(gold, preds, average="macro"),
-            "f1": f1_score(gold, preds, average="macro")
+            "precision": precision_score(gold, preds, average="macro", labels=[0, 1], zero_division=0),
+            "recall": recall_score(gold, preds, average="macro", labels=[0, 1], zero_division=0),
+            "f1": f1_score(gold, preds, average="macro", labels=[0, 1], zero_division=0)
         }
     
     if print_results:

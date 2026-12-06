@@ -1,25 +1,29 @@
 #!/bin/bash
-#SBATCH --time=02:00:00
+#SBATCH --time=01:30:00
 #SBATCH --partition=gpu_a100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=18
 #SBATCH --gpus=1
+#SBATCH --output=slurm-ft-%j.out
 
 date '+[%H:%M:%S-%d/%m/%y]'
 
-PROJECT_HOME=${HOME}/nlp1
-FOLD=0
+PROJECT_HOME=${HOME}/NLP1/NLP/Project3/nlp1-student-tutorial3-2026
 MODEL_NAME="qwen-0.5b-instruct"
-INPUT_PATH="/home/eilia/nlp1/part3/data/cross_validation_sets.pkl"
-OUTPUT_DIR="/projects/0/gusr0466/eilia/lora-models"
+INPUT_PATH="part3/data/cross_validation_sets.pkl"
+OUTPUT_DIR="${HOME}/lora-models"
 
-echo "Activating environment"
-#Add the path to the virtual environment you have created
-source /home/eilia/nlp1-student/.venv/bin/activate
+cd "$PROJECT_HOME"
+module purge
+module load 2025
+module load Anaconda3/2025.06-1
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate nlp1
+python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
 
 echo "Starting fine-tuning"
-python3 /home/eilia/nlp1/part3/utils/fine_tuning.py \
+python -u part3/utils/fine_tuning.py \
   --model_name "${MODEL_NAME}" \
   --input_path "${INPUT_PATH}" \
   --output_dir "${OUTPUT_DIR}" \

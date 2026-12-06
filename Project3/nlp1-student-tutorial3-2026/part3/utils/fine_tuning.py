@@ -8,7 +8,10 @@ from datasets import Dataset
 import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM, DataCollatorForLanguageModeling
 from peft import LoraConfig, get_peft_model
-from trl import SFTConfig, SFTTrainer
+from trl import SFTConfig
+from transformers import Trainer
+
+INSTRUCTION = 'You are an expert sentiment analyser that predicts the sentiment of a sentence. \n            Classify the given text into either positive or negative.\n            Just respond with the word positive or negative.'
 
 class FineTuning:
     def __init__(self, device: str, model_name: str, use_bf16: bool):
@@ -78,21 +81,16 @@ class FineTuning:
         self.model.print_trainable_parameters()
 
     def _create_text_from_example(self, example):
-        instruction = """You are a bot that predicts the category of a news article. 
-        The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-        Just respond with the letter of the category (A/B/C/D).\n\n"""
-
-        #{0: "World", 1: "Sports", 2: "Business", 3: "Science/Technology"}
-        map_label_to_topic = {0: "A", 1: "B", 2: "C", 3: "D"}
-        topic = map_label_to_topic[example[1]]
+        # Same instruction and answer words as generate.py (0-shot), so training matches testing
+        map_label_to_word = {0: "negative", 1: "positive"}
+        answer = map_label_to_word[example[1]]
 
         instance = f"Input: {example[0]}\nAnswer:"
-        datapoint = [{"role": "system", "content": f"{instruction}"},
-                    {"role": "user", "content": instance},
-                    {"role": "assistant", "content": topic}]
-        
+        datapoint = [{"role": "system", "content": INSTRUCTION},
+                     {"role": "user", "content": instance},
+                     {"role": "assistant", "content": answer}]
         return datapoint
-    
+
     def _format_chat(self, example):
         # Format the training and validation prompts
         return {
@@ -126,14 +124,12 @@ class FineTuning:
         tokenized_training_dataset = training_dataset.map(self._tokenize, batched=True, batch_size=16, remove_columns=training_dataset.column_names)
         tokenized_validation_dataset = validation_dataset.map(self._tokenize, batched=True, batch_size=16, remove_columns=validation_dataset.column_names)
 
-        tokenized_training_dataset = tokenized_training_dataset.with_format("torch")
-        tokenized_validation_dataset = tokenized_validation_dataset.with_format("torch")
 
         # Create the data collator
         data_collator = DataCollatorForLanguageModeling(tokenizer=self.tokenizer, mlm=False)
 
         # Train the LoRA adapter
-        trainer = SFTTrainer(model=self.model, args=self.training_args, train_dataset=tokenized_training_dataset, 
+        trainer = Trainer(model=self.model, args=self.training_args, train_dataset=tokenized_training_dataset, 
                             eval_dataset=tokenized_validation_dataset, data_collator=data_collator, processing_class=self.tokenizer)
 
         trainer.train()

@@ -62,7 +62,7 @@ class Generation:
         )
         if isinstance(t, torch.Tensor):
             t = t.tolist()
-        if isinstance(t, dict):
+        if hasattr(t, "keys"):  # dict or BatchEncoding (transformers 5.x)
             t = t["input_ids"]
         # apply_chat_template may return a nested batch of size 1
         if len(t) > 0 and isinstance(t[0], list):
